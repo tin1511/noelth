@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tin nhắn dành cho em</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="cover" id="cover">
+    <div class="big">💌</div>
+    <h1 id="cvTitle"></h1>
+    <p>Chạm để mở tin nhắn</p>
+    <button id="openBtn">Mở ra nào</button>
+  </div>
+  <div class="status"><span id="clock">9:41</span><span>📶 🔋</span></div>
+  <header>
+    <span class="back">‹</span>
+    <div class="ava">💗<i></i></div>
+    <div class="who"><b id="herName"></b><small>Đang hoạt động</small></div>
+  </header>
+  <div class="chat" id="chat"></div>
+  <div class="input"><span>＋</span><input id="inp" placeholder="Nhập tin nhắn rồi bấm 💗" autocomplete="off"><span id="heart" role="button" aria-label="Gửi tim" style="cursor:pointer">💗</span></div>
+  <div class="fx" id="fx"><canvas id="cv"></canvas><div id="photos"></div><div class="letter" id="letter"><div class="paper"><h2 id="lt"></h2><p id="lb"></p><button id="lc">Đóng thư</button></div></div></div>
+  <div class="adm" id="adm"><div class="admin">
+    <h3>Quản lý nội dung</h3>
+    <div id="lock"><input id="pw" type="password" placeholder="Mật khẩu"><button id="pwb">Mở</button></div>
+    <div id="form" hidden>
+      <label>Tên hiển thị<input id="f_name"></label>
+      <label>Tiêu đề màn mở đầu<input id="f_cover"></label>
+      <label>Tin nhắn (mỗi dòng một tin)<textarea id="f_msgs" rows="6"></textarea></label>
+      <label>Tiêu đề thư<input id="f_lt"></label>
+      <label>Nội dung thư<textarea id="f_lb" rows="6"></textarea></label>
+      <label>Ảnh trên cây thông (bấm ✕ để xóa, để trống sẽ dùng ảnh mẫu)</label>
+      <div id="grid" class="grid"></div>
+      <div class="row"><label class="btn">＋ Thêm ảnh từ máy<input id="f_file" type="file" accept="image/*" multiple hidden></label></div>
+      <div class="row"><button id="sv">Lưu &amp; xem thử</button><button id="cp" class="ghost">Sao chép cấu hình</button><button id="rs" class="ghost">Xóa chỉnh sửa</button></div>
+    </div>
+    <button id="ad_close" class="ghost">Đóng</button>
+  </div></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
