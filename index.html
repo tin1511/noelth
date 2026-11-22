@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ff9a9e">
 <title>Tin nhắn dành cho em</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +25,8 @@
   <div class="status"><span id="clock">9:41</span><span>📶 🔋</span></div>
   <header>
     <span class="back">‹</span>
-    <div class="ava">💗<i></i></div>
-    <div class="who"><b id="herName"></b><small>Đang hoạt động</small></div>
+    <div class="ava" id="ava"><span id="avaEmoji">💗</span><i></i></div>
+    <div class="who"><b id="herName"></b><small id="status"></small></div>
   </header>
   <div class="chat" id="chat"></div>
   <div class="input"><span>＋</span><input id="inp" placeholder="Nhập tin nhắn rồi bấm 💗" autocomplete="off"><span id="heart" role="button" aria-label="Gửi tim" style="cursor:pointer">💗</span></div>
@@ -33,6 +37,10 @@
     <div id="form" hidden>
       <label>Tên hiển thị<input id="f_name"></label>
       <label>Tiêu đề màn mở đầu<input id="f_cover"></label>
+      <label>Trạng thái (dòng nhỏ dưới tên)<input id="f_status"></label>
+      <label>Ảnh đại diện</label>
+      <div class="row"><div id="avaPrev" class="avaprev"></div><label class="btn">Chọn ảnh<input id="f_ava" type="file" accept="image/*" hidden></label><button id="avaDel" class="ghost" type="button">Dùng icon</button></div>
+      <label>Icon khi chưa có ảnh<input id="f_emoji" maxlength="4"></label>
       <label>Tin nhắn (mỗi dòng một tin)<textarea id="f_msgs" rows="6"></textarea></label>
       <label>Tiêu đề thư<input id="f_lt"></label>
       <label>Nội dung thư<textarea id="f_lb" rows="6"></textarea></label>
