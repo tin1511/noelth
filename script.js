@@ -2,6 +2,9 @@
 const CONFIG = {
   herName: "Anh yêu",
   coverTitle: "Anh yêu vừa nhắn cho em",
+  status: "Đang hoạt động", // dòng nhỏ dưới tên
+  avatar: "", // link ảnh đại diện, để trống dùng icon
+  avatarEmoji: "💗",
   // Chỉ có tin của anh yêu (bên trái). Khi em bấm 💗 sẽ hiện cây thông, ảnh và thư
   messages: [
     {side:"me", text:"Em ơi, anh có điều muốn nói 🥺"},
@@ -24,6 +27,9 @@ try{const s=JSON.parse(localStorage.getItem('gift_cfg')||'null');if(s){Object.as
 const chat=document.getElementById('chat');
 document.getElementById('herName').textContent=CONFIG.herName;
 document.getElementById('cvTitle').textContent=CONFIG.coverTitle;
+document.getElementById('status').textContent=CONFIG.status;
+document.getElementById('avaEmoji').textContent=CONFIG.avatarEmoji;
+if(CONFIG.avatar){const a=document.getElementById('ava');a.style.backgroundImage='url("'+CONFIG.avatar+'")';a.classList.add('img');document.getElementById('avaEmoji').hidden=true}
 const pad=n=>String(n).padStart(2,'0');
 const now=new Date();
 document.getElementById('clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
@@ -41,7 +47,12 @@ async function play(){
   }
   heart.classList.add('pulse');
 }
+function goFull(){
+  const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(f){try{const p=f.call(el);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+}
 document.getElementById('openBtn').onclick=()=>{
+  goFull();
   document.getElementById('cover').classList.add('hide');
   setTimeout(play,500);
 };
@@ -109,6 +120,7 @@ document.getElementById('lc').onclick=()=>{
 const adm=document.getElementById('adm'),$=id=>document.getElementById(id);
 function fill(){
   $('f_name').value=CONFIG.herName;$('f_cover').value=CONFIG.coverTitle;
+  $('f_status').value=CONFIG.status;$('f_emoji').value=CONFIG.avatarEmoji;AV=CONFIG.avatar||'';drawAva();
   $('f_msgs').value=CONFIG.messages.map(m=>m.text).join('\n');
   $('f_lt').value=CONFIG.letterTitle;$('f_lb').value=CONFIG.letterBody;
   PH=CONFIG.photos.slice();draw();
@@ -122,7 +134,11 @@ $('pwb').onclick=()=>{
   if($('pw').value===CONFIG.adminPass){$('lock').hidden=true;$('form').hidden=false;$('pw').value='';fill()}
   else{$('pw').value='';$('pw').placeholder='Sai mật khẩu'}
 };
-let PH=[];
+let PH=[],AV='';
+function drawAva(){const p=$('avaPrev');p.style.backgroundImage=AV?'url("'+AV+'")':'';p.textContent=AV?'':($('f_emoji').value||'💗')}
+$('f_ava').onchange=async e=>{const f=e.target.files[0];if(f){const u=await shrink(f);if(u){AV=u;drawAva()}}e.target.value=''};
+$('avaDel').onclick=()=>{AV='';drawAva()};
+$('f_emoji').oninput=drawAva;
 function draw(){
   const g=$('grid');g.innerHTML='';
   PH.forEach((s,i)=>{
@@ -142,7 +158,7 @@ function shrink(f){return new Promise(res=>{
 })}
 $('f_file').onchange=async e=>{for(const f of e.target.files){const u=await shrink(f);if(u)PH.push(u)}e.target.value='';draw()};
 const lines=v=>v.split('\n').map(s=>s.trim()).filter(Boolean);
-function data(){return{o:{herName:$('f_name').value,coverTitle:$('f_cover').value,letterTitle:$('f_lt').value,letterBody:$('f_lb').value,photos:PH},m:lines($('f_msgs').value)}}
+function data(){return{o:{herName:$('f_name').value,coverTitle:$('f_cover').value,status:$('f_status').value,avatarEmoji:$('f_emoji').value||'💗',avatar:AV,letterTitle:$('f_lt').value,letterBody:$('f_lb').value,photos:PH},m:lines($('f_msgs').value)}}
 $('sv').onclick=()=>{try{localStorage.setItem('gift_cfg',JSON.stringify(data()))}catch(e){$('sv').textContent='Bộ nhớ đầy, hãy bớt ảnh';return}location.reload()};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(data(),null,1));$('cp').textContent='Đã sao chép'}catch(e){$('cp').textContent='Không sao chép được'}};
 $('rs').onclick=()=>{try{localStorage.removeItem('gift_cfg')}catch(e){}location.reload()};
