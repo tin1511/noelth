@@ -51,6 +51,8 @@ function goFull(){
   const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;
   if(f){try{const p=f.call(el);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 }
+['click','touchend'].forEach(ev=>document.addEventListener(ev,goFull,{once:true,capture:true}));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.getElementById('openBtn').onclick=()=>{
   goFull();
   document.getElementById('cover').classList.add('hide');
