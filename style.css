@@ -62,4 +62,15 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 .cover button{border:0;background:#fff;color:#d6336c;font-weight:700;font-size:16px;padding:13px 28px;border-radius:30px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .cover .big{font-size:56px;animation:b 1.6s infinite}
 .hide{opacity:0;pointer-events:none}
-              
+
+.admtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.admin h4{font-size:15px;margin-top:4px}
+.admin p{font-size:14px;color:var(--muted);line-height:1.5}
+.gi{background:var(--bubble-in);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px;word-break:break-all}
+.gi small{color:var(--muted)}
+.gi .row button{padding:7px 12px;font-size:13px}
+#giftList{display:flex;flex-direction:column;gap:10px}
+#inbox{display:flex;flex-direction:column;gap:6px}
+#inbox .m{background:var(--bubble-in);border-radius:12px;padding:8px 10px;font-size:14px}
+#inbox .m b{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.msgline{font-size:13px;color:#d6336c}
