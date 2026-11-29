@@ -295,25 +295,35 @@ document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 't' || k === 'm') adm.classList.contains('on') ? closeAdm() : openAdm();
 });
-// Vẽ chữ T: một nét ngang rồi một nét dọc đi xuống giữa nét ngang
+// Vẽ chữ T: một nét ngang rồi một nét dọc đi xuống từ giữa nét ngang (trong 4 giây)
 let strokes = [], cur = null;
 const gs = (x, y) => { cur = [{ x, y, t: Date.now() }] };
 const gm = (x, y) => { if (cur) cur.push({ x, y, t: Date.now() }) };
 function ge() {
   if (!cur) return; const s = cur; cur = null;
-  if (s.length < 3) return;
-  const xs = s.map(p => p.x), ys = s.map(p => p.y), l = s[s.length - 1];
-  const b = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), sx: s[0].x, sy: s[0].y, ey: l.y, t: l.t };
-  strokes.push(b); strokes = strokes.filter(k => b.t - k.t < 2500).slice(-2);
+  if (s.length < 2) return;
+  const f = s[0], l = s[s.length - 1];
+  strokes.push({ sx: f.x, sy: f.y, ex: l.x, ey: l.y, t: l.t });
+  strokes = strokes.filter(k => l.t - k.t < 4000).slice(-2);
   if (strokes.length < 2 || adm.classList.contains('on')) return;
-  const h = strokes[0], v = strokes[1], hw = h.x1 - h.x0, vh = v.y1 - v.y0;
-  const isH = hw > 70 && (h.y1 - h.y0) < hw * .4, isV = vh > 70 && (v.x1 - v.x0) < vh * .4;
-  const mid = v.sx > h.x0 + hw * .25 && v.sx < h.x1 - hw * .25;
-  if (isH && isV && mid && v.ey > v.sy && Math.abs(v.sy - (h.y0 + h.y1) / 2) < 60) { strokes = []; openAdm() }
+  const h = strokes[0], v = strokes[1];
+  const hx = Math.abs(h.ex - h.sx), hy = Math.abs(h.ey - h.sy);
+  const vx = Math.abs(v.ex - v.sx), vy = v.ey - v.sy;
+  const isH = hx > 50 && hy < hx * .6, isV = vy > 50 && vx < vy * .6;
+  const x0 = Math.min(h.sx, h.ex), x1 = Math.max(h.sx, h.ex);
+  const mid = v.sx > x0 + hx * .1 && v.sx < x1 - hx * .1;
+  const near = Math.abs(v.sy - (h.sy + h.ey) / 2) < 100;
+  if (isH && isV && mid && near) { strokes = []; openAdm() }
 }
 document.addEventListener('touchstart', e => gs(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
 document.addEventListener('touchmove', e => gm(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
 document.addEventListener('touchend', ge, { passive: true });
+document.addEventListener('touchcancel', ge, { passive: true });
 document.addEventListener('mousedown', e => gs(e.clientX, e.clientY));
 document.addEventListener('mousemove', e => { if (e.buttons) gm(e.clientX, e.clientY) });
 document.addEventListener('mouseup', ge);
+// Cách dự phòng: chạm nhanh 5 lần vào đồng hồ hoặc vào biểu tượng lá thư 💌
+let taps = [];
+const tap5 = () => { const n = Date.now(); taps = taps.filter(t => n - t < 3000); taps.push(n); if (taps.length >= 5) { taps = []; openAdm() } };
+$('clock').addEventListener('click', tap5);
+document.querySelector('.big').addEventListener('click', tap5);
