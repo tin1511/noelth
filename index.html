@@ -34,9 +34,28 @@
   <div class="input"><span>＋</span><input id="inp" placeholder="Nhập tin nhắn rồi bấm 💗" autocomplete="off"><span id="heart" role="button" aria-label="Gửi tim" style="cursor:pointer">💗</span></div>
   <div class="fx" id="fx"><canvas id="cv"></canvas><div id="photos"></div><div class="letter" id="letter"><div class="paper"><h2 id="lt"></h2><p id="lb"></p><button id="lc">Đóng thư</button></div></div></div>
   <div class="adm" id="adm"><div class="admin">
-    <h3>Quản lý nội dung</h3>
-    <div id="lock"><input id="pw" type="password" placeholder="Mật khẩu"><button id="pwb">Mở</button></div>
-    <div id="form" hidden>
+    <div class="admtop"><h3>Quản lý quà</h3><button id="ad_close" class="ghost">Đóng</button></div>
+
+    <div id="v_login" hidden>
+      <p id="loginMsg">Đăng nhập để tạo và quản lý quà của bạn.</p>
+      <button id="gbtn">Đăng nhập bằng Google</button>
+    </div>
+
+    <div id="v_list" hidden>
+      <div class="admtop"><small id="who"></small><button id="outBtn" class="ghost">Đăng xuất</button></div>
+      <button id="newBtn">＋ Tạo quà mới</button>
+      <div id="giftList"></div>
+    </div>
+
+    <div id="v_edit" hidden>
+      <div id="linkBox" hidden>
+        <label>Link gửi cho người ấy<input id="linkOut" readonly></label>
+        <div class="row"><button id="linkCopy">Sao chép link</button><button id="linkOpen" class="ghost">Xem thử</button></div>
+      </div>
+      <div id="inboxBox" hidden>
+        <h4>Tin nhắn người ấy gửi</h4>
+        <div id="inbox"></div>
+      </div>
       <label>Tên hiển thị<input id="f_name"></label>
       <label>Tiêu đề màn mở đầu<input id="f_cover"></label>
       <label>Trạng thái (dòng nhỏ dưới tên)<input id="f_status"></label>
@@ -46,14 +65,14 @@
       <label>Tin nhắn (mỗi dòng một tin)<textarea id="f_msgs" rows="6"></textarea></label>
       <label>Tiêu đề thư<input id="f_lt"></label>
       <label>Nội dung thư<textarea id="f_lb" rows="6"></textarea></label>
-      <label>Ảnh trên cây thông (bấm ✕ để xóa, để trống sẽ dùng ảnh mẫu)</label>
+      <label>Ảnh trên cây thông (bấm ✕ để xóa, tối đa 20 ảnh)</label>
       <div id="grid" class="grid"></div>
       <div class="row"><label class="btn">＋ Thêm ảnh từ máy<input id="f_file" type="file" accept="image/*" multiple hidden></label></div>
-      <div class="row"><button id="sv">Lưu &amp; xem thử</button><button id="cp" class="ghost">Sao chép cấu hình</button><button id="rs" class="ghost">Xóa chỉnh sửa</button></div>
+      <small id="adMsg" class="msgline"></small>
+      <div class="row"><button id="sv">Lưu &amp; lấy link</button><button id="back" class="ghost">Quay lại</button></div>
     </div>
-    <button id="ad_close" class="ghost">Đóng</button>
   </div></div>
 </div>
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
